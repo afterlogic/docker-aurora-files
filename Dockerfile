@@ -42,6 +42,7 @@ COPY afterlogic.php /var/www/html/afterlogic.php
 RUN chown -R nobody:nobody /var/www/html/data
 USER nobody
 RUN php83 /var/www/html/afterlogic.php
+RUN rm -f /var/www/html/data/encryption_key.php
 EXPOSE 80
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
 HEALTHCHECK --timeout=10s CMD curl --silent --fail http://127.0.0.1/fpm-ping
